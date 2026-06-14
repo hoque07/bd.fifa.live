@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="app-version" content="2.0.0" />
+  <meta name="app-version" content="3.0.0" />
   <title>FIFA World Cup 2026 BD Countdown</title>
   <style>
     :root {
@@ -1353,6 +1353,17 @@
     }
 
     .back-top.show { display: block; }
+    .data-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .data-card { padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--soft); }
+    .data-card h3 { margin: 0 0 7px; color: var(--deep); font-size: 18px; }
+    .data-meta { color: var(--muted); font-size: 13px; font-weight: 750; }
+    .provider-note { margin: 10px 0 0; color: var(--muted); }
+    .provider-note a { color: var(--blue); font-weight: 850; }
+    .song-layout { display: grid; grid-template-columns: minmax(300px, 1.2fr) minmax(260px, .8fr); gap: 16px; }
+    .song-player { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; background: #071a37; }
+    .song-list { display: grid; gap: 9px; align-content: start; }
+    .song-link { display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; color: var(--deep); background: var(--soft); font-weight: 850; text-decoration: none; }
+    .song-link span { color: var(--muted); font-size: 12px; }
     footer { padding: 24px 16px 30px; text-align: center; color: var(--muted); font-size: 13px; }
     footer a { color: var(--deep); font-weight: 900; text-decoration: underline; }
 
@@ -1362,6 +1373,7 @@
 
     @media (max-width: 820px) {
       .toolbar-grid, .spotlight { grid-template-columns: 1fr; }
+      .data-grid, .song-layout { grid-template-columns: 1fr; }
       .next-four-grid { grid-template-columns: repeat(2, 1fr); }
       .timer-head, .toolbar-head, .section-head { flex-direction: column; }
       .timer-sub { text-align: left; }
@@ -1400,17 +1412,17 @@
 </head>
 <body>
   <section class="login-screen" id="loginScreen" aria-label="Login">
-    <form class="login-card" id="loginForm">
+    <form class="login-card" id="loginForm" autocomplete="off">
       <div class="login-form-side">
         <h1 id="loginTitle">লগইন করুন</h1>
         <p class="panel-copy" id="loginCopy">আপনার ইউজারনেম ও পাসওয়ার্ড দিয়ে নিজের ওয়াচ লিস্ট, সাপোর্ট হিস্ট্রি এবং সার্চ হিস্ট্রি দেখুন।</p>
         <label class="login-field">
           <span id="usernameLabel">ইউজারনেম</span>
-          <input id="loginUsername" type="text" autocomplete="username" value="admin" />
+          <input id="loginUsername" type="text" autocomplete="username" placeholder="আপনার ইউজারনেম" required />
         </label>
         <label class="login-field">
           <span id="passwordLabel">পাসওয়ার্ড</span>
-          <input id="loginPassword" type="password" autocomplete="current-password" value="admin123" />
+          <input id="loginPassword" type="password" autocomplete="current-password" placeholder="আপনার পাসওয়ার্ড" minlength="4" required />
         </label>
         <div class="login-actions">
           <button class="chip-btn active" type="submit" id="loginBtn">লগইন</button>
@@ -1505,6 +1517,9 @@
       <button class="chip-btn" type="button" data-jump-target="home" id="navHome">হোম</button>
       <button class="chip-btn" type="button" data-jump-target="matchControl" id="navControl">ম্যাচ কন্ট্রোল</button>
       <button class="chip-btn" type="button" data-jump-target="matchListSection" id="navMatches">ম্যাচ তালিকা</button>
+      <button class="chip-btn" type="button" data-jump-target="resultsSection" id="navResults">ফলাফল</button>
+      <button class="chip-btn" type="button" data-jump-target="scorersSection" id="navScorers">টপ স্কোরার</button>
+      <button class="chip-btn" type="button" data-jump-target="songSection" id="navSongs">বিশ্বকাপ গান</button>
       <button class="chip-btn" type="button" data-jump-target="liveWatchSection" id="navLive">FIFA Live</button>
       <button class="chip-btn" type="button" data-jump-target="posterSection" id="navPdf" title="Full Schedule PDF" aria-label="Full Schedule PDF">Full Schedule PDF</button>
       <button class="chip-btn" type="button" data-jump-target="supportPanelSection" id="navSupport">সাপোর্ট প্যানেল</button>
@@ -1513,7 +1528,7 @@
       <button class="chip-btn" type="button" data-jump-target="watchSection" id="navWatch">ওয়াচ লিস্ট</button>
       <button class="chip-btn" type="button" data-jump-target="supportHistorySection" id="navSupportHistory">সাপোর্ট হিস্ট্রি</button>
       <button class="chip-btn" type="button" data-jump-target="historySection" id="navHistory">হিস্ট্রি</button>
-      <div class="nav-account"><span class="user-pill" id="userPill">ইউজার: admin</span><button class="chip-btn" type="button" id="logoutBtn">লগ আউট</button></div>
+      <div class="nav-account"><span class="user-pill" id="userPill">ইউজার</span><button class="chip-btn" type="button" id="logoutBtn">লগ আউট</button></div>
     </div>
   </nav>
 
@@ -1570,6 +1585,32 @@
       <div class="empty-state" id="emptyState">
         এই সার্চ ও ফিল্টারে কোনো ম্যাচ পাওয়া যায়নি। সার্চ ক্লিয়ার করুন অথবা সব ম্যাচে ফিরে যান।
         <br><button class="chip-btn" type="button" id="resetSearchBtn">তালিকা রিসেট</button>
+      </div>
+    </section>
+
+    <section class="panel" id="resultsSection">
+      <div class="section-head"><div><h2 id="resultsTitle">সাম্প্রতিক ফলাফল</h2><p class="panel-copy" id="resultsCopy">লাইভ ডেটা প্রোভাইডার থেকে সম্পন্ন ম্যাচের ফলাফল।</p></div></div>
+      <div class="data-grid" id="resultsList"></div>
+      <p class="provider-note" id="resultsStatus"></p>
+    </section>
+
+    <section class="panel" id="scorersSection">
+      <div class="section-head"><div><h2 id="scorersTitle">টপ স্কোরার</h2><p class="panel-copy" id="scorersCopy">টুর্নামেন্টের সর্বোচ্চ গোলদাতাদের হালনাগাদ তালিকা।</p></div></div>
+      <div class="data-grid" id="scorersList"></div>
+      <p class="provider-note" id="scorersStatus"></p>
+    </section>
+
+    <section class="panel" id="songSection">
+      <div class="section-head"><div><h2 id="songsTitle">FIFA World Cup Song Vibes</h2><p class="panel-copy" id="songsCopy">সাইটে একটি এম্বেড-অনুমোদিত গান চালান, অথবা পুরো প্লেলিস্ট YouTube-এ খুলুন।</p></div></div>
+      <div class="song-layout">
+        <iframe class="song-player" src="https://www.youtube-nocookie.com/embed/IwzkfMmNMpM?rel=0" title="Dreamers - FIFA World Cup song" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <div class="song-list" id="songList">
+          <a class="song-link" href="https://www.youtube.com/watch?v=IwzkfMmNMpM" target="_blank" rel="noopener noreferrer">Dreamers <span>Jung Kook · Play here or YouTube ↗</span></a>
+          <a class="song-link" href="https://www.youtube.com/watch?v=HmpzUm5j4OE" target="_blank" rel="noopener noreferrer">Official FIFA World Cup 26 Theme <span>FIFA Sound ↗</span></a>
+          <a class="song-link" href="https://www.youtube.com/watch?v=WTJSt4wP2ME" target="_blank" rel="noopener noreferrer">Wavin' Flag <span>K'NAAN ↗</span></a>
+          <a class="song-link" href="https://www.youtube.com/watch?v=pRpeEdMmmQ0" target="_blank" rel="noopener noreferrer">Waka Waka <span>Shakira ↗</span></a>
+          <a class="song-link" href="https://www.youtube.com/watch?v=vyDjFVZgJoo" target="_blank" rel="noopener noreferrer">Hayya Hayya <span>FIFA Sound ↗</span></a>
+        </div>
       </div>
     </section>
 
@@ -1849,6 +1890,8 @@
       var currentView = "browser";
       var searchLogTimer = null;
       var liveFeedFixtures = [];
+      var liveFeedResults = [];
+      var liveFeedScorers = [];
       var liveFeedUpdatedAt = "";
       var liveFeedError = "";
       var liveScoreEndpoint = String(window.FIFA_LIVE_SCORE_ENDPOINT || "").trim();
@@ -1878,14 +1921,16 @@
         })[0] || null;
       }
 
-      function renderProviderScore(match, fallbackElapsed) {
+      function renderProviderScore(match) {
         var fixture = liveFixtureFor(match);
-        var teamAIsHome = fixture && normalizeTeamName(fixture.home.name) === normalizeTeamName(match.teamA);
+        var teamAIsHome = fixture && fixture.home && normalizeTeamName(fixture.home.name) === normalizeTeamName(match.teamA);
         els.scoreA.textContent = fixture && fixture.goals ? String(teamAIsHome ? fixture.goals.home : fixture.goals.away) : "--";
         els.scoreB.textContent = fixture && fixture.goals ? String(teamAIsHome ? fixture.goals.away : fixture.goals.home) : "--";
-        var elapsed = fixture && Number.isFinite(Number(fixture.elapsed)) ? Number(fixture.elapsed) : fallbackElapsed;
+        var elapsed = fixture && Number.isFinite(Number(fixture.elapsed)) ? Number(fixture.elapsed) : null;
         var statusText = fixture && fixture.statusLong ? fixture.statusLong : "";
-        els.liveMinute.textContent = label("ম্যাচ সময়: " + bnNumber(elapsed) + " মিনিট" + (statusText ? " · " + statusText : ""), "Match time: " + elapsed + " min" + (statusText ? " · " + statusText : ""));
+        els.liveMinute.textContent = elapsed === null
+          ? label("অফিসিয়াল লাইভ মিনিট পাওয়া যায়নি", "Official live minute unavailable")
+          : label("ম্যাচ সময়: " + bnNumber(elapsed) + " মিনিট" + (statusText ? " · " + statusText : ""), "Match time: " + elapsed + " min" + (statusText ? " · " + statusText : ""));
         if (fixture) {
           var updated = liveFeedUpdatedAt ? new Date(liveFeedUpdatedAt).toLocaleTimeString(currentLang === "bn" ? "bn-BD" : "en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "";
           els.liveFeedStatus.textContent = label("লাইভ ডেটা: API-Football" + (updated ? " · আপডেট " + updated : ""), "Live data: API-Football" + (updated ? " · Updated " + updated : ""));
@@ -1903,12 +1948,44 @@
           if (!response.ok) throw new Error("Live feed HTTP " + response.status);
           var payload = await response.json();
           liveFeedFixtures = Array.isArray(payload.fixtures) ? payload.fixtures : [];
+          liveFeedResults = Array.isArray(payload.results) ? payload.results : [];
+          liveFeedScorers = Array.isArray(payload.topScorers) ? payload.topScorers : [];
           liveFeedUpdatedAt = payload.updatedAt || new Date().toISOString();
           liveFeedError = "";
         } catch (error) {
           liveFeedError = error && error.message ? error.message : "Live feed failed";
         }
+        renderLiveDataSections();
         updateCountdowns();
+      }
+
+      function providerLinks() {
+        return '<a href="https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/scores-fixtures" target="_blank" rel="noopener noreferrer">FIFA Scores ↗</a> · <a href="https://www.google.com/search?q=FIFA+World+Cup+2026+scores" target="_blank" rel="noopener noreferrer">Google Scores ↗</a>';
+      }
+
+      function renderLiveDataSections() {
+        var completed = liveFeedResults.filter(function (fixture) {
+          return ["FT", "AET", "PEN"].indexOf(String(fixture.statusShort || "")) !== -1;
+        }).slice().sort(function (a, b) { return Date.parse(b.kickoff || 0) - Date.parse(a.kickoff || 0); }).slice(0, 12);
+
+        els.resultsList.innerHTML = completed.map(function (fixture) {
+          var home = fixture.home && fixture.home.name ? fixture.home.name : "Team A";
+          var away = fixture.away && fixture.away.name ? fixture.away.name : "Team B";
+          var homeGoals = fixture.goals && fixture.goals.home !== null ? fixture.goals.home : "-";
+          var awayGoals = fixture.goals && fixture.goals.away !== null ? fixture.goals.away : "-";
+          var date = fixture.kickoff ? new Date(fixture.kickoff).toLocaleString(currentLang === "bn" ? "bn-BD" : "en-GB", { timeZone: "Asia/Dhaka", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) : "";
+          return '<article class="data-card"><h3>' + escapeHtml(home) + ' ' + homeGoals + ' - ' + awayGoals + ' ' + escapeHtml(away) + '</h3><div class="data-meta">' + escapeHtml(date) + ' · ' + escapeHtml(fixture.statusLong || fixture.statusShort || "Final") + '</div></article>';
+        }).join("");
+        els.resultsStatus.innerHTML = completed.length
+          ? label("API-Football থেকে যাচাইকৃত ফলাফল। ", "Verified provider results. ") + providerLinks()
+          : label("ফলাফল দেখাতে লাইভ API কনফিগার করুন। অনুমান করা স্কোর দেখানো হচ্ছে না। ", "Configure the live API to show results. No guessed scores are displayed. ") + providerLinks();
+
+        els.scorersList.innerHTML = liveFeedScorers.slice(0, 12).map(function (player, index) {
+          return '<article class="data-card"><h3>' + (index + 1) + '. ' + escapeHtml(player.name || "Player") + '</h3><div class="data-meta">' + escapeHtml(player.team || "") + ' · ' + (player.goals || 0) + ' ' + label("গোল", "goals") + '</div></article>';
+        }).join("");
+        els.scorersStatus.innerHTML = liveFeedScorers.length
+          ? label("API-Football থেকে হালনাগাদ স্কোরার তালিকা। ", "Updated scorer table from API-Football. ") + providerLinks()
+          : label("টপ স্কোরার দেখাতে লাইভ API কনফিগার করুন। ", "Configure the live API to show top scorers. ") + providerLinks();
       }
 
       var $ = function (id) { return document.getElementById(id); };
@@ -1924,6 +2001,8 @@
         pdfFallback: $("pdfFallback"), posterHowTitle: $("posterHowTitle"), posterHowCopy: $("posterHowCopy"),
         posterWatchTitle: $("posterWatchTitle"), posterWatchCopy: $("posterWatchCopy"), posterSupportTitle: $("posterSupportTitle"), posterSupportCopy: $("posterSupportCopy"),
         liveWatchTitle: $("liveWatchTitle"), liveWatchBtn: $("liveWatchBtn"),
+        resultsTitle: $("resultsTitle"), resultsCopy: $("resultsCopy"), resultsList: $("resultsList"), resultsStatus: $("resultsStatus"),
+        scorersTitle: $("scorersTitle"), scorersCopy: $("scorersCopy"), scorersList: $("scorersList"), scorersStatus: $("scorersStatus"), songsTitle: $("songsTitle"), songsCopy: $("songsCopy"),
         matchControlTitle: $("matchControlTitle"), matchControlCopy: $("matchControlCopy"), supportTitle: $("supportTitle"), supportCopy: $("supportCopy"),
         fullListTitle: $("fullListTitle"), favoriteTitle: $("favoriteTitle"), favoriteCopy: $("favoriteCopy"), favoriteList: $("favoriteList"),
         squadTitle: $("squadTitle"), squadCopy: $("squadCopy"), squadGrid: $("squadGrid"),
@@ -1966,16 +2045,14 @@
           var value = localStorage.getItem(USER_DB_KEY);
           var users = value ? JSON.parse(value) : {};
           if (!users || typeof users !== "object" || Array.isArray(users)) users = {};
-          if (!users.admin) {
-            users.admin = { password: "admin123", email: "admin@example.com", phone: "+8801000000000", createdAt: new Date().toISOString() };
-          } else {
-            if (!users.admin.email) users.admin.email = "admin@example.com";
-            if (!users.admin.phone) users.admin.phone = "+8801000000000";
+          if (users.admin && users.admin.password === "admin123" && users.admin.email === "admin@example.com") {
+            delete users.admin;
+            if (localStorage.getItem(SESSION_KEY) === "admin") localStorage.removeItem(SESSION_KEY);
           }
           localStorage.setItem(USER_DB_KEY, JSON.stringify(users));
           return users;
         } catch (error) {
-          return { admin: { password: "admin123", email: "admin@example.com", phone: "+8801000000000", createdAt: new Date().toISOString() } };
+          return {};
         }
       }
 
@@ -2085,6 +2162,12 @@
         els.posterSupportCopy.textContent = label("টুর্নামেন্টে আপনি কোন দল সাপোর্ট করছেন তা ট্র্যাক করুন।", "Track every team you support during the tournament.");
         els.liveWatchTitle.textContent = label("FIFA লাইভ দেখুন", "Watch FIFA Live");
         els.liveWatchBtn.textContent = label("সরাসরি সাইট ↗", "DIRECT SITE ↗");
+        els.resultsTitle.textContent = label("সাম্প্রতিক ফলাফল", "Recent Results");
+        els.resultsCopy.textContent = label("লাইভ ডেটা প্রোভাইডার থেকে সম্পন্ন ম্যাচের ফলাফল।", "Completed match results from the live-data provider.");
+        els.scorersTitle.textContent = label("টপ স্কোরার", "Top Scorers");
+        els.scorersCopy.textContent = label("টুর্নামেন্টের সর্বোচ্চ গোলদাতাদের হালনাগাদ তালিকা।", "Updated tournament leading scorers.");
+        els.songsTitle.textContent = "FIFA World Cup Song Vibes";
+        els.songsCopy.textContent = label("সাইটে এম্বেড-অনুমোদিত গান চালান, অথবা অন্য গান YouTube-এ খুলুন।", "Play an embeddable song here, or open the other tracks on YouTube.");
         els.nextFourTitle.textContent = label("পরবর্তী ৪ ম্যাচ", "Next 4 Matches");
         els.search.placeholder = label("দল, ভেন্যু, স্টেজ খুঁজুন... ব্রাজিল, আর্জেন্টিনা, নরওয়ে, ফাইনাল", "Search team, venue, stage... Brazil, Argentina, Norway, Final");
         els.browserView.textContent = label("ব্রাউজার", "Browser");
@@ -2122,7 +2205,7 @@
         els.jumpNext.textContent = label("পরের ম্যাচ", "Jump to Next");
         els.resetSearch.textContent = label("তালিকা রিসেট", "Reset list");
         var navMap = {
-          navHome: ["হোম", "Home"], navControl: ["ম্যাচ কন্ট্রোল", "Match Control"], navMatches: ["ম্যাচ তালিকা", "Matches"], navPdf: ["Full Schedule PDF", "Full Schedule PDF"], navLive: ["FIFA লাইভ", "FIFA Live"],
+          navHome: ["হোম", "Home"], navControl: ["ম্যাচ কন্ট্রোল", "Match Control"], navMatches: ["ম্যাচ তালিকা", "Matches"], navResults: ["ফলাফল", "Results"], navScorers: ["টপ স্কোরার", "Top Scorers"], navSongs: ["বিশ্বকাপ গান", "World Cup Songs"], navPdf: ["Full Schedule PDF", "Full Schedule PDF"], navLive: ["FIFA লাইভ", "FIFA Live"],
           navSupport: ["সাপোর্ট প্যানেল", "Support Panel"], navFavorites: ["ফেভারিট", "Favorites"], navSquads: ["স্কোয়াড", "Squads"],
           navWatch: ["ওয়াচ লিস্ট", "Watch List"], navSupportHistory: ["সাপোর্ট হিস্ট্রি", "Support History"], navHistory: ["হিস্ট্রি", "History"]
         };
@@ -2131,6 +2214,7 @@
           if (item) item.textContent = label(navMap[id][0], navMap[id][1]);
         });
         updateClock();
+        renderLiveDataSections();
         renderAll();
       }
 
@@ -2295,7 +2379,7 @@
             els.scoreTeamB.textContent = currentLang === "bn" ? featured.teamBBn : featured.teamB;
             els.scoreFlagA.textContent = flagMap[featured.teamA] || "⚽";
             els.scoreFlagB.textContent = flagMap[featured.teamB] || "⚽";
-            renderProviderScore(featured, elapsedMinutes);
+            renderProviderScore(featured);
             if (next) {
               els.liveNextTitle.textContent = label("পরের ম্যাচ: " + next.teamABn + " vs " + next.teamBBn, "Next match: " + next.teamA + " vs " + next.teamB);
               els.liveNextCountdown.textContent = diffText(Date.parse(next.bd) - now);
@@ -2327,7 +2411,29 @@
           els.timerStatus.textContent = label("কোনো আসন্ন ম্যাচ নেই।", "There are no upcoming matches.");
         }
 
-        if (liveMatch) {
+        var providerLive = liveFeedFixtures.filter(function (fixture) {
+          return ["1H", "HT", "2H", "ET", "BT", "P", "SUSP", "INT", "LIVE"].indexOf(String(fixture.statusShort || "").toUpperCase()) !== -1;
+        })[0] || null;
+
+        if (providerLive && providerLive.home && providerLive.away) {
+          els.liveScorePanel.classList.add("show");
+          els.liveScorePanel.dataset.fixtureId = providerLive.fixtureId || "provider-live";
+          els.liveKickoff.textContent = label("অফিসিয়াল লাইভ ডেটা", "Official live data");
+          els.scoreTeamA.textContent = providerLive.home.name;
+          els.scoreTeamB.textContent = providerLive.away.name;
+          els.scoreFlagA.textContent = flagMap[providerLive.home.name] || "⚽";
+          els.scoreFlagB.textContent = flagMap[providerLive.away.name] || "⚽";
+          els.scoreA.textContent = providerLive.goals && providerLive.goals.home !== null ? providerLive.goals.home : "--";
+          els.scoreB.textContent = providerLive.goals && providerLive.goals.away !== null ? providerLive.goals.away : "--";
+          els.liveMinute.textContent = providerLive.elapsed === null
+            ? (providerLive.statusLong || label("লাইভ", "Live"))
+            : label("ম্যাচ সময়: " + bnNumber(providerLive.elapsed) + " মিনিট", "Match time: " + providerLive.elapsed + " min") + (providerLive.statusLong ? " · " + providerLive.statusLong : "");
+          els.liveFeedStatus.textContent = label("লাইভ ডেটা: API-Football", "Live data: API-Football");
+          if (next) {
+            els.liveNextTitle.textContent = label("পরের ম্যাচ: " + next.teamABn + " vs " + next.teamBBn, "Next match: " + next.teamA + " vs " + next.teamB);
+            els.liveNextCountdown.textContent = diffText(Date.parse(next.bd) - now);
+          }
+        } else if (liveMatch) {
           var liveStart = Date.parse(liveMatch.bd);
           var elapsedMinutes = Math.max(1, Math.min(120, Math.floor((now - liveStart) / 60000) + 1));
           els.liveScorePanel.classList.add("show");
@@ -2337,7 +2443,7 @@
           els.scoreTeamB.textContent = currentLang === "bn" ? liveMatch.teamBBn : liveMatch.teamB;
           els.scoreFlagA.textContent = flagMap[liveMatch.teamA] || "⚽";
           els.scoreFlagB.textContent = flagMap[liveMatch.teamB] || "⚽";
-          renderProviderScore(liveMatch, elapsedMinutes);
+          renderProviderScore(liveMatch);
           if (next) {
             els.liveNextTitle.textContent = label("পরের ম্যাচ: " + next.teamABn + " vs " + next.teamBBn, "Next match: " + next.teamA + " vs " + next.teamB);
             els.liveNextCountdown.textContent = diffText(Date.parse(next.bd) - now);
@@ -2551,6 +2657,7 @@
         renderSquads();
         renderHistory();
         renderSearchHistory();
+        renderLiveDataSections();
         updateCountdowns();
         applyFilters();
       }
@@ -2612,8 +2719,8 @@
         }
 
         els.loginUsername.value = found;
-        els.loginPassword.value = users[found].password || "";
-        els.recoveryResult.textContent = label("রিকভারি সম্পন্ন। ইউজার আইডি: ", "Recovery complete. User ID: ") + found + label(" | পাসওয়ার্ড: ", " | Password: ") + (users[found].password || "");
+        els.loginPassword.value = "";
+        els.recoveryResult.textContent = label("ইউজার আইডি পাওয়া গেছে: ", "User ID found: ") + found + label("। নিরাপত্তার জন্য পাসওয়ার্ড দেখানো হয় না।", ". Passwords are not displayed for security.");
       }
 
       function logout() {
@@ -2621,6 +2728,8 @@
         activeUser = "";
         localStorage.removeItem(SESSION_KEY);
         document.body.classList.remove("logged-in");
+        els.loginForm.reset();
+        els.loginError.textContent = "";
       }
 
       els.matchList.addEventListener("click", function (event) {

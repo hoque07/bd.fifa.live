@@ -1,0 +1,9 @@
+name = "fifa-world-cup-2026-live-score"
+main = "worker.js"
+compatibility_date = "2026-06-13"
+
+[vars]
+API_FOOTBALL_LEAGUE_ID = "1"
+API_FOOTBALL_SEASON = "2026"
+ALLOWED_ORIGIN = "*"
+TOURNAMENT_START = "2026-06-11"
