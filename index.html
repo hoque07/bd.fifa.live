@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="app-version" content="3.0.0" />
+  <meta name="app-version" content="4.0.0" />
   <title>FIFA World Cup 2026 BD Countdown</title>
   <style>
     :root {
@@ -88,7 +88,7 @@
       position: relative;
       overflow: hidden;
       color: white;
-      padding: 104px 16px 42px;
+      padding: 122px 16px 42px;
       text-align: center;
       background: linear-gradient(135deg, #0b63ce, #063f91 64%, #092b63);
       border-bottom-left-radius: 32px;
@@ -177,15 +177,17 @@
 
     .top-nav {
       position: fixed;
-      top: 10px;
+      top: 12px;
       left: 50%;
       z-index: 100;
-      width: min(1120px, calc(100% - 20px));
+      width: min(1340px, calc(100% - 20px));
       margin: 0;
-      padding: 7px;
+      padding: 10px;
       border: 1px solid rgba(99,199,255,0.42);
-      border-radius: 18px;
-      background: linear-gradient(135deg, rgba(4,53,116,0.9), rgba(8,103,198,0.78));
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(255,255,255,0.22), transparent 32%),
+        linear-gradient(135deg, rgba(4,53,116,0.95), rgba(8,103,198,0.88));
       box-shadow: 0 14px 38px rgba(0,45,110,0.3), inset 0 1px 0 rgba(255,255,255,0.16);
       backdrop-filter: blur(20px) saturate(150%);
       -webkit-backdrop-filter: blur(20px) saturate(150%);
@@ -194,15 +196,16 @@
 
     .top-nav-row {
       display: flex;
-      gap: 5px;
-      overflow: hidden;
+      gap: 8px;
+      overflow: visible;
       justify-content: center;
       align-items: center;
+      flex-wrap: wrap;
     }
 
-    .nav-account { display: flex; align-items: center; gap: 5px; margin-left: 3px; padding-left: 7px; border-left: 1px solid rgba(255,255,255,0.25); }
-    .top-nav .user-pill { min-height: 30px; padding: 5px 8px; color: white; border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.12); font-size: 10px; }
-    .top-nav #logoutBtn { min-height: 30px; padding: 5px 8px; border-color: rgba(255,255,255,0.36); background: rgba(0,40,96,0.44); font-size: 10px; }
+    .nav-account { display: flex; align-items: center; gap: 8px; margin-left: 4px; padding-left: 10px; border-left: 1px solid rgba(255,255,255,0.25); }
+    .top-nav .user-pill { min-height: 36px; padding: 8px 12px; color: white; border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; background: rgba(255,255,255,0.12); font-size: 12px; font-weight: 900; white-space: nowrap; }
+    .top-nav #logoutBtn { min-height: 36px; padding: 8px 12px; border-color: rgba(255,255,255,0.36); background: rgba(0,40,96,0.44); font-size: 12px; }
 
     body.dark .top-nav {
       border-color: rgba(16,230,242,0.3);
@@ -770,9 +773,9 @@
     .top-nav .chip-btn,
     body.dark .top-nav .chip-btn {
       min-width: max-content;
-      min-height: 34px;
-      padding: 5px 7px;
-      font-size: 10px;
+      min-height: 36px;
+      padding: 8px 12px;
+      font-size: 12px;
       color: white;
       border-color: #1587ff;
       border-radius: 999px;
@@ -1357,13 +1360,18 @@
     .data-card { padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--soft); }
     .data-card h3 { margin: 0 0 7px; color: var(--deep); font-size: 18px; }
     .data-meta { color: var(--muted); font-size: 13px; font-weight: 750; }
-    .provider-note { margin: 10px 0 0; color: var(--muted); }
+    .provider-note { margin: 10px 0 0; color: var(--muted); line-height: 1.6; }
     .provider-note a { color: var(--blue); font-weight: 850; }
+    .result-toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
     .song-layout { display: grid; grid-template-columns: minmax(300px, 1.2fr) minmax(260px, .8fr); gap: 16px; }
-    .song-player { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; background: #071a37; }
+    .song-player-wrap { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: #071a37; box-shadow: 0 16px 44px rgba(8,79,160,0.14); }
+    .song-player { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #071a37; }
+    .song-now { padding: 12px 14px; color: white; font-weight: 850; background: linear-gradient(135deg, rgba(7,59,134,0.95), rgba(8,103,198,0.84)); }
     .song-list { display: grid; gap: 9px; align-content: start; }
-    .song-link { display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; color: var(--deep); background: var(--soft); font-weight: 850; text-decoration: none; }
+    .song-link { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; color: var(--deep); background: var(--soft); font-weight: 850; text-align: left; text-decoration: none; cursor: pointer; }
+    .song-link.active { color: white; border-color: var(--blue); background: linear-gradient(135deg, var(--blue), var(--blue-2)); }
     .song-link span { color: var(--muted); font-size: 12px; }
+    .song-link.active span { color: rgba(255,255,255,0.88); }
     footer { padding: 24px 16px 30px; text-align: center; color: var(--muted); font-size: 13px; }
     footer a { color: var(--deep); font-weight: 900; text-decoration: underline; }
 
@@ -1378,12 +1386,14 @@
       .timer-head, .toolbar-head, .section-head { flex-direction: column; }
       .timer-sub { text-align: left; }
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .top-nav-row { justify-content: flex-start; overflow-x: auto; scrollbar-width: thin; }
-      .nav-account { position: sticky; right: 0; flex: 0 0 auto; background: rgba(4,53,116,0.96); }
+      header { padding-top: 112px; }
+      .top-nav { border-radius: 18px; padding: 8px; }
+      .top-nav-row { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+      .nav-account { flex: 0 0 auto; margin-left: 0; padding-left: 8px; background: rgba(4,53,116,0.2); }
     }
 
     @media (max-width: 540px) {
-      header { padding-top: 96px; }
+      header { padding-top: 106px; }
       .timer-grid { grid-template-columns: repeat(2, 1fr); }
       .panel, .timer-card { border-radius: 18px; padding: 13px; }
       .chip-btn { font-size: 12px; padding: 8px 10px; }
@@ -1590,6 +1600,10 @@
 
     <section class="panel" id="resultsSection">
       <div class="section-head"><div><h2 id="resultsTitle">সাম্প্রতিক ফলাফল</h2><p class="panel-copy" id="resultsCopy">লাইভ ডেটা প্রোভাইডার থেকে সম্পন্ন ম্যাচের ফলাফল।</p></div></div>
+      <div class="result-toolbar">
+        <button class="chip-btn active" type="button" id="refreshResultsBtn">ফলাফল আপডেট</button>
+        <span class="data-meta" id="providerUpdated">লাইভ API কনফিগার করা হয়নি</span>
+      </div>
       <div class="data-grid" id="resultsList"></div>
       <p class="provider-note" id="resultsStatus"></p>
     </section>
@@ -1603,13 +1617,17 @@
     <section class="panel" id="songSection">
       <div class="section-head"><div><h2 id="songsTitle">FIFA World Cup Song Vibes</h2><p class="panel-copy" id="songsCopy">সাইটে একটি এম্বেড-অনুমোদিত গান চালান, অথবা পুরো প্লেলিস্ট YouTube-এ খুলুন।</p></div></div>
       <div class="song-layout">
-        <iframe class="song-player" src="https://www.youtube-nocookie.com/embed/IwzkfMmNMpM?rel=0" title="Dreamers - FIFA World Cup song" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <div class="song-player-wrap">
+          <iframe class="song-player" id="songPlayer" src="https://www.youtube-nocookie.com/embed/IwzkfMmNMpM?rel=0&enablejsapi=1" title="Dreamers - FIFA World Cup song" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <div class="song-now" id="songNow">Now playing: Dreamers - Jung Kook</div>
+        </div>
         <div class="song-list" id="songList">
-          <a class="song-link" href="https://www.youtube.com/watch?v=IwzkfMmNMpM" target="_blank" rel="noopener noreferrer">Dreamers <span>Jung Kook · Play here or YouTube ↗</span></a>
-          <a class="song-link" href="https://www.youtube.com/watch?v=HmpzUm5j4OE" target="_blank" rel="noopener noreferrer">Official FIFA World Cup 26 Theme <span>FIFA Sound ↗</span></a>
-          <a class="song-link" href="https://www.youtube.com/watch?v=WTJSt4wP2ME" target="_blank" rel="noopener noreferrer">Wavin' Flag <span>K'NAAN ↗</span></a>
-          <a class="song-link" href="https://www.youtube.com/watch?v=pRpeEdMmmQ0" target="_blank" rel="noopener noreferrer">Waka Waka <span>Shakira ↗</span></a>
-          <a class="song-link" href="https://www.youtube.com/watch?v=vyDjFVZgJoo" target="_blank" rel="noopener noreferrer">Hayya Hayya <span>FIFA Sound ↗</span></a>
+          <button class="song-link active" type="button" data-video-id="IwzkfMmNMpM" data-song-title="Dreamers - Jung Kook">Dreamers <span>Play in site</span></button>
+          <button class="song-link" type="button" data-video-id="HmpzUm5j4OE" data-song-title="Official FIFA World Cup 26 Theme">Official FIFA World Cup 26 Theme <span>Play in site</span></button>
+          <button class="song-link" type="button" data-video-id="WTJSt4wP2ME" data-song-title="Wavin' Flag - K'NAAN">Wavin' Flag <span>Play in site</span></button>
+          <button class="song-link" type="button" data-video-id="pRpeEdMmmQ0" data-song-title="Waka Waka - Shakira">Waka Waka <span>Play in site</span></button>
+          <button class="song-link" type="button" data-video-id="vyDjFVZgJoo" data-song-title="Hayya Hayya - FIFA Sound">Hayya Hayya <span>Play in site</span></button>
+          <a class="song-link" href="https://www.youtube.com/results?search_query=FIFA+World+Cup+songs" target="_blank" rel="noopener noreferrer">Open playlist <span>YouTube fallback ↗</span></a>
         </div>
       </div>
     </section>
@@ -1976,6 +1994,12 @@
           var date = fixture.kickoff ? new Date(fixture.kickoff).toLocaleString(currentLang === "bn" ? "bn-BD" : "en-GB", { timeZone: "Asia/Dhaka", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) : "";
           return '<article class="data-card"><h3>' + escapeHtml(home) + ' ' + homeGoals + ' - ' + awayGoals + ' ' + escapeHtml(away) + '</h3><div class="data-meta">' + escapeHtml(date) + ' · ' + escapeHtml(fixture.statusLong || fixture.statusShort || "Final") + '</div></article>';
         }).join("");
+        if (!completed.length) {
+          els.resultsList.innerHTML = '<article class="data-card"><h3>' + label("লাইভ ফলাফল সংযোগের অপেক্ষায়", "Waiting for live results connection") + '</h3><div class="data-meta">' + label("Worker URL live-config.js-এ যুক্ত করলে ফলাফল এখানে আপডেট হবে।", "Add the Worker URL in live-config.js and results will update here.") + '</div></article>';
+        }
+        els.providerUpdated.textContent = liveFeedUpdatedAt
+          ? label("শেষ আপডেট: ", "Last updated: ") + new Date(liveFeedUpdatedAt).toLocaleString(currentLang === "bn" ? "bn-BD" : "en-GB", { timeZone: "Asia/Dhaka", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", second: "2-digit" })
+          : label("লাইভ API কনফিগার করা হয়নি", "Live API is not configured");
         els.resultsStatus.innerHTML = completed.length
           ? label("API-Football থেকে যাচাইকৃত ফলাফল। ", "Verified provider results. ") + providerLinks()
           : label("ফলাফল দেখাতে লাইভ API কনফিগার করুন। অনুমান করা স্কোর দেখানো হচ্ছে না। ", "Configure the live API to show results. No guessed scores are displayed. ") + providerLinks();
@@ -1983,6 +2007,9 @@
         els.scorersList.innerHTML = liveFeedScorers.slice(0, 12).map(function (player, index) {
           return '<article class="data-card"><h3>' + (index + 1) + '. ' + escapeHtml(player.name || "Player") + '</h3><div class="data-meta">' + escapeHtml(player.team || "") + ' · ' + (player.goals || 0) + ' ' + label("গোল", "goals") + '</div></article>';
         }).join("");
+        if (!liveFeedScorers.length) {
+          els.scorersList.innerHTML = '<article class="data-card"><h3>' + label("টপ স্কোরার সংযোগের অপেক্ষায়", "Waiting for top scorers connection") + '</h3><div class="data-meta">' + label("লাইভ API চালু হলে এই তালিকা স্বয়ংক্রিয়ভাবে পূরণ হবে।", "This table fills automatically when the live API is connected.") + '</div></article>';
+        }
         els.scorersStatus.innerHTML = liveFeedScorers.length
           ? label("API-Football থেকে হালনাগাদ স্কোরার তালিকা। ", "Updated scorer table from API-Football. ") + providerLinks()
           : label("টপ স্কোরার দেখাতে লাইভ API কনফিগার করুন। ", "Configure the live API to show top scorers. ") + providerLinks();
@@ -2003,6 +2030,7 @@
         liveWatchTitle: $("liveWatchTitle"), liveWatchBtn: $("liveWatchBtn"),
         resultsTitle: $("resultsTitle"), resultsCopy: $("resultsCopy"), resultsList: $("resultsList"), resultsStatus: $("resultsStatus"),
         scorersTitle: $("scorersTitle"), scorersCopy: $("scorersCopy"), scorersList: $("scorersList"), scorersStatus: $("scorersStatus"), songsTitle: $("songsTitle"), songsCopy: $("songsCopy"),
+        refreshResults: $("refreshResultsBtn"), providerUpdated: $("providerUpdated"), songPlayer: $("songPlayer"), songList: $("songList"), songNow: $("songNow"),
         matchControlTitle: $("matchControlTitle"), matchControlCopy: $("matchControlCopy"), supportTitle: $("supportTitle"), supportCopy: $("supportCopy"),
         fullListTitle: $("fullListTitle"), favoriteTitle: $("favoriteTitle"), favoriteCopy: $("favoriteCopy"), favoriteList: $("favoriteList"),
         squadTitle: $("squadTitle"), squadCopy: $("squadCopy"), squadGrid: $("squadGrid"),
@@ -2164,6 +2192,7 @@
         els.liveWatchBtn.textContent = label("সরাসরি সাইট ↗", "DIRECT SITE ↗");
         els.resultsTitle.textContent = label("সাম্প্রতিক ফলাফল", "Recent Results");
         els.resultsCopy.textContent = label("লাইভ ডেটা প্রোভাইডার থেকে সম্পন্ন ম্যাচের ফলাফল।", "Completed match results from the live-data provider.");
+        els.refreshResults.textContent = label("ফলাফল আপডেট", "Update Results");
         els.scorersTitle.textContent = label("টপ স্কোরার", "Top Scorers");
         els.scorersCopy.textContent = label("টুর্নামেন্টের সর্বোচ্চ গোলদাতাদের হালনাগাদ তালিকা।", "Updated tournament leading scorers.");
         els.songsTitle.textContent = "FIFA World Cup Song Vibes";
@@ -2857,6 +2886,27 @@
 
       els.clearSearch.addEventListener("click", resetList);
       els.resetSearch.addEventListener("click", resetList);
+      els.refreshResults.addEventListener("click", function () {
+        if (!liveScoreEndpoint) {
+          toast(label("লাইভ API URL আগে live-config.js-এ দিন", "Add the live API URL in live-config.js first"));
+          renderLiveDataSections();
+          return;
+        }
+        els.providerUpdated.textContent = label("আপডেট হচ্ছে...", "Updating...");
+        refreshLiveFeed();
+      });
+
+      els.songList.addEventListener("click", function (event) {
+        var item = event.target.closest("[data-video-id]");
+        if (!item) return;
+        var videoId = item.dataset.videoId;
+        var songTitle = item.dataset.songTitle || item.textContent.trim();
+        els.songPlayer.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?rel=0&autoplay=1&enablejsapi=1";
+        els.songPlayer.title = songTitle;
+        els.songNow.textContent = label("এখন চলছে: ", "Now playing: ") + songTitle;
+        els.songList.querySelectorAll("[data-video-id]").forEach(function (btn) { btn.classList.toggle("active", btn === item); });
+        addHistory("Song", "Played " + songTitle, null);
+      });
 
       els.jumpNext.addEventListener("click", function () {
         var next = matches.filter(function (match) { return Date.parse(match.bd) > Date.now(); })

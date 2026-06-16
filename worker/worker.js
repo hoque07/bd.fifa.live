@@ -62,6 +62,11 @@ function normalizeScorer(item) {
   };
 }
 
+function isCompletedFixture(item) {
+  const status = item && item.fixture && item.fixture.status ? String(item.fixture.status.short || "") : "";
+  return ["FT", "AET", "PEN"].includes(status);
+}
+
 async function providerRequest(path, params, env) {
   const url = new URL(API_BASE + path);
   Object.entries(params).forEach(([key, value]) => url.searchParams.set(key, value));
@@ -100,11 +105,14 @@ export default {
 
     try {
       const common = { league: env.API_FOOTBALL_LEAGUE_ID || "1", season: env.API_FOOTBALL_SEASON || "2026" };
-      const [today, completed, scorers] = await Promise.all([
+      const [todayResult, resultsResult, scorersResult] = await Promise.allSettled([
         providerRequest("/fixtures", { ...common, date: dhakaDate(), timezone: "Asia/Dhaka" }, env),
-        providerRequest("/fixtures", { ...common, from: env.TOURNAMENT_START || "2026-06-11", to: dhakaDate(), timezone: "Asia/Dhaka", status: "FT-AET-PEN" }, env),
+        providerRequest("/fixtures", { ...common, from: env.TOURNAMENT_START || "2026-06-11", to: dhakaDate(), timezone: "Asia/Dhaka" }, env),
         providerRequest("/players/topscorers", common, env)
       ]);
+      const today = todayResult.status === "fulfilled" ? todayResult.value : [];
+      const completed = resultsResult.status === "fulfilled" ? resultsResult.value.filter(isCompletedFixture) : [];
+      const scorers = scorersResult.status === "fulfilled" ? scorersResult.value : [];
 
       const result = {
         provider: "API-Football",
@@ -112,7 +120,12 @@ export default {
         updatedAt: new Date().toISOString(),
         fixtures: today.map(normalizeFixture),
         results: completed.map(normalizeFixture),
-        topScorers: scorers.map(normalizeScorer)
+        topScorers: scorers.map(normalizeScorer),
+        warnings: [
+          todayResult.status === "rejected" ? "today fixtures unavailable" : "",
+          resultsResult.status === "rejected" ? "completed results unavailable" : "",
+          scorersResult.status === "rejected" ? "top scorers unavailable" : ""
+        ].filter(Boolean)
       };
       const response = json(result, 200, origin, allowedOrigin, {
         "Cache-Control": "public, max-age=" + CACHE_SECONDS,
