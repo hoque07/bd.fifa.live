@@ -1,8 +1,4 @@
-﻿# Changelog
-
-## Version 5
-
-- Added Asmaul Husna 99 Names section with searchable Bangla meaning and responsive card layout.
+# Changelog
 
 ## Version 4
 
@@ -23,4 +19,3 @@
 - Added archived Version 1 and Version 2 pages.
 - Added a version index with links to the latest and archived releases.
 - Kept the root `index.html` as the latest GitHub Pages site.
-
